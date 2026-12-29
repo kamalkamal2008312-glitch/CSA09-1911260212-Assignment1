@@ -39,6 +39,7 @@ public class HealthCentreTests {
                 () -> centre.registerPatient(new WalkInPatient("TP1", "Duplicate", 20)));
 
         LocalDate tomorrow = LocalDate.now().plusDays(1);
+        centre.registerPatient(senior);
         Appointment tele = centre.bookAppointment(walkIn, doctor, tomorrow,
                 LocalTime.of(10, 0), Appointment.Mode.TELE_CONSULTATION);
         check("tele-consultation mode stored", tele.getMode() == Appointment.Mode.TELE_CONSULTATION);
@@ -49,7 +50,6 @@ public class HealthCentreTests {
                 () -> centre.bookAppointment(walkIn, doctor, LocalDate.now().minusDays(1),
                         LocalTime.of(9, 0), Appointment.Mode.IN_PERSON));
 
-        centre.registerPatient(senior);
         centre.registerPatient(emergency);
         check("emergency patient served first", centre.serveNextPatient().equals(emergency));
 
