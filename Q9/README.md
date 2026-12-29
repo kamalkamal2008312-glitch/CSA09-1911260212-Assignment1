@@ -1,2 +1,11 @@
-# Q9 – Encapsulation, packages and validation
-See docs/Assignment_Answers.md, section Q9. Code is organised into model, service and application packages. Fields are private and constructors/service methods validate data.
+# Question 9
+
+This folder contains the source code for Question 9. The Java program is independent and can be compiled and run from this folder.
+
+## Run
+
+```bash
+javac ValidationDemo.java
+java ValidationDemo
+```
+
