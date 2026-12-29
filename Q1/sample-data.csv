@@ -1,0 +1,4 @@
+patient_id,name,age,category,subsidy_eligible,doctor_id,doctor_name,specialisation,fee
+P001,Arun,32,WALK_IN,true,D01,Dr Meena,General Medicine,500.00
+P002,Lakshmi,67,APPOINTMENT,false,D01,Dr Meena,General Medicine,500.00
+P003,Ravi,45,EMERGENCY,false,D01,Dr Meena,General Medicine,500.00
