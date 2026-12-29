@@ -1,0 +1,11 @@
+test_id,input_or_condition,expected_result
+T1,Valid walk-in patient,Patient stored and token returned
+T2,Duplicate patient ID,IllegalArgumentException
+T3,Future free doctor slot,Appointment created
+T4,Same doctor date and time twice,IllegalArgumentException for conflict
+T5,Appointment date in past,IllegalArgumentException
+T6,Emergency and ordinary patients waiting,Emergency patient served first
+T7,Empty queue,null returned
+T8,Eligible patient and fee 500.00,Amount due 400.00
+T9,Negative doctor fee,IllegalArgumentException
+T10,Tele-consultation appointment,Mode TELE_CONSULTATION stored
