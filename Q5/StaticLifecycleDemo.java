@@ -1,24 +1,22 @@
-import model.WalkInPatient;
-import service.HealthCentreService;
-
 public class StaticLifecycleDemo {
+    static class Centre {
+        static int registeredCount = 0;
+        String branchName;
+        Centre(String branchName) { this.branchName = branchName; }
+        void registerPatient() {
+            registeredCount++;
+            System.out.println("Patient registered at " + branchName);
+        }
+    }
     public static void main(String[] args) {
-        HealthCentreService firstBranch = new HealthCentreService("BRANCH-A");
-        HealthCentreService secondBranch = new HealthCentreService("BRANCH-B");
-
-        int firstToken = firstBranch.registerPatient(
-                new WalkInPatient("A01", "Arun", 30));
-        int secondToken = secondBranch.registerPatient(
-                new WalkInPatient("B01", "Bala", 35));
-
-        System.out.println("Branch A token: " + firstToken);
-        System.out.println("Branch B token: " + secondToken);
-        System.out.println("Shared registered count: "
-                + HealthCentreService.getRegisteredPatientCount());
-
-        Object reference = new WalkInPatient("TEMP", "Temporary", 20);
-        System.out.println("Object referenced: " + reference);
+        Centre first = new Centre("BRANCH-A");
+        Centre second = new Centre("BRANCH-B");
+        first.registerPatient();
+        second.registerPatient();
+        System.out.println("Shared registered count: " + Centre.registeredCount);
+        Object reference = new String("Temporary patient record");
+        System.out.println("Object: " + reference);
         reference = null;
-        System.out.println("Reference cleared; object may now become eligible for garbage collection.");
+        System.out.println("Reference cleared; object may become eligible for garbage collection.");
     }
 }
