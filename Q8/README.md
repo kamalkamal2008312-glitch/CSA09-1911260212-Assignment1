@@ -1,2 +1,11 @@
-# Q8 – Abstraction and interfaces
-See docs/Assignment_Answers.md, section Q8. Patient is abstract; Bill implements both Payable and Notifiable. Notifiable contains a default and a static method.
+# Question 8
+
+This folder contains the source code for Question 8. The Java program is independent and can be compiled and run from this folder.
+
+## Run
+
+```bash
+javac InterfaceDemo.java
+java InterfaceDemo
+```
+
