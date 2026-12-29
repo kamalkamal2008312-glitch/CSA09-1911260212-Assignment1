@@ -12,19 +12,28 @@
 - `src/model/` – patient, doctor, appointment and bill domain classes.
 - `src/service/` – registration, appointment, queue and billing rules.
 - `src/application/` – console application entry point and executable test harness (`HealthCentreTests`).
-- `Q1` … `Q10` – question-wise explanation, source/evidence notes and sample input data.
+- `Q1` … `Q10` – question-wise explanations, runnable Java demonstrations where applicable, sample data and test cases.
+- `.github/workflows/java-check.yml` – GitHub Actions workflow that compiles all source files and runs the application, test harness and question-wise demonstrations.
 
 ## Compile and run
 
 From the repository root:
 
 ```bash
-javac -d out src/model/*.java src/service/*.java src/application/*.java
+find src Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 -name '*.java' -print0 | xargs -0 javac -d out
 java -cp out application.HealthCentreApp
 java -cp out application.HealthCentreTests
+java -cp out DataRepresentationDemo
+java -cp out QueueAndSlotLogicDemo
+java -cp out ObjectConstructionDemo
+java -cp out StaticLifecycleDemo
+java -cp out InheritanceDemo
+java -cp out PolymorphismDemo
+java -cp out InterfaceDemo
+java -cp out ValidationDemo
 ```
 
-Use JDK 17 or later. The application is console-based and uses sample in-memory data; it does not require a database.
+Use JDK 17 or later. The application is console-based and uses sample in-memory data; it does not require a database. Question-wise demo programs are also compiled and run by the GitHub Actions workflow.
 
 ## Question-wise results
 
