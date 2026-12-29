@@ -11,7 +11,7 @@
 - `docs/Assignment_Answers.md` – written answers for Q1–Q10, design reasoning, pseudocode, UML and test plan.
 - `src/model/` – patient, doctor, appointment and bill domain classes.
 - `src/service/` – registration, appointment, queue and billing rules.
-- `src/application/` – console application entry point.
+- `src/application/` – console application entry point and executable test harness (`HealthCentreTests`).
 - `Q1` … `Q10` – question-wise explanation, source/evidence notes and sample input data.
 
 ## Compile and run
@@ -21,6 +21,7 @@ From the repository root:
 ```bash
 javac -d out src/model/*.java src/service/*.java src/application/*.java
 java -cp out application.HealthCentreApp
+java -cp out application.HealthCentreTests
 ```
 
 Use JDK 17 or later. The application is console-based and uses sample in-memory data; it does not require a database.
@@ -42,7 +43,7 @@ Use JDK 17 or later. The application is console-based and uses sample in-memory 
 
 ## Important execution/evidence note
 
-The source and test cases are provided for learning and verification. Compile and run them on your own computer, record the actual output, and add your own screenshots or terminal logs under the relevant Q folders before submission. Do not report an expected result as an executed result. Explain the design and code during the viva.
+An executable test harness is provided. Run it with the command above and retain the actual terminal output as evidence. The source and test cases are provided for learning and verification. Compile and run them on your own computer, record the actual output, and add your own screenshots or terminal logs under the relevant Q folders before submission. Do not report an expected result as an executed result. Explain the design and code during the viva.
 
 ## Design assumptions
 
