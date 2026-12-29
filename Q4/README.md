@@ -1,2 +1,11 @@
-# Q4 – Classes, objects and constructors
-See docs/Assignment_Answers.md, section Q4. Constructor overloading, this, super and object relationships are demonstrated in src/model/.
+# Question 4
+
+This folder contains the source code for Question 4. The Java program is independent and can be compiled and run from this folder.
+
+## Run
+
+```bash
+javac ObjectConstructionDemo.java
+java ObjectConstructionDemo
+```
+
