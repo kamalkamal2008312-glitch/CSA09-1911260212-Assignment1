@@ -3,7 +3,7 @@ package model;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-public class Bill {
+public class Bill implements Payable {
     private final String patientId;
     private final BigDecimal originalFee;
     private final BigDecimal amountDue;
@@ -19,5 +19,6 @@ public class Bill {
     public String getPatientId() { return patientId; }
     public BigDecimal getOriginalFee() { return originalFee; }
     public BigDecimal getAmountDue() { return amountDue; }
+    @Override public BigDecimal amountPayable() { return amountDue; }
     public String getPaymentStatus() { return "PENDING"; }
 }
