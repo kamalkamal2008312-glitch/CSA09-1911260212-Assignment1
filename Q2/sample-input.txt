@@ -1,0 +1,9 @@
+Doctor names: Dr. Meena, Dr. Kumar
+Doctor 1 slots: 09:00, 09:30
+Doctor 2 slots: 10:00, 10:30, 11:00
+Patient ID: P001
+Age: 35
+Appointment: tomorrow at 09:30
+Consultation fee: 500.00
+Payment status: PENDING
+Waiting tokens: 101, 102, 103
