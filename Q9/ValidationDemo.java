@@ -1,30 +1,27 @@
-import model.*;
-import service.HealthCentreService;
 import java.time.LocalDate;
-import java.time.LocalTime;
+import java.util.HashSet;
+import java.util.Set;
 
 public class ValidationDemo {
+    static Set<String> patientIds = new HashSet<>();
+    static void registerPatient(String id, String name, int age) {
+        if (id == null || id.isBlank()) throw new IllegalArgumentException("Patient ID is required");
+        if (name == null || name.isBlank()) throw new IllegalArgumentException("Patient name is required");
+        if (age < 0 || age > 120) throw new IllegalArgumentException("Age is out of range");
+        if (!patientIds.add(id)) throw new IllegalArgumentException("Duplicate patient ID");
+        System.out.println("Registered: " + id + " - " + name);
+    }
+    static void validateAppointmentDate(LocalDate date) {
+        if (date.isBefore(LocalDate.now()))
+            throw new IllegalArgumentException("Appointment date cannot be in the past");
+    }
     public static void main(String[] args) {
-        HealthCentreService centre = new HealthCentreService("VALIDATION");
-        Doctor doctor = new Doctor("D30", "Dr. Siva", "General Medicine", 350.00);
-        centre.addDoctor(doctor);
-        Patient patient = new WalkInPatient("P30", "Maya", 22);
-        centre.registerPatient(patient);
-
-        try {
-            centre.bookAppointment(patient, doctor, LocalDate.now().plusDays(1),
-                    LocalTime.of(10, 0), Appointment.Mode.IN_PERSON);
-            System.out.println("First appointment accepted");
-            centre.bookAppointment(patient, doctor, LocalDate.now().plusDays(1),
-                    LocalTime.of(10, 0), Appointment.Mode.IN_PERSON);
-        } catch (IllegalArgumentException exception) {
-            System.out.println("Validation message: " + exception.getMessage());
-        }
-
-        try {
-            new WalkInPatient(" ", "Invalid", 20);
-        } catch (IllegalArgumentException exception) {
-            System.out.println("Invalid ID rejected: " + exception.getMessage());
-        }
+        registerPatient("P30", "Maya", 22);
+        try { registerPatient("P30", "Duplicate", 20); }
+        catch (IllegalArgumentException e) { System.out.println("Validation: " + e.getMessage()); }
+        try { registerPatient(" ", "Invalid", 20); }
+        catch (IllegalArgumentException e) { System.out.println("Validation: " + e.getMessage()); }
+        try { validateAppointmentDate(LocalDate.now().minusDays(1)); }
+        catch (IllegalArgumentException e) { System.out.println("Validation: " + e.getMessage()); }
     }
 }
