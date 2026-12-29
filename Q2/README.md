@@ -1,4 +1,11 @@
-# Q2 – Data types and representation
-See docs/Assignment_Answers.md, section Q2. The implementation uses String identifiers, int ages/tokens, LocalDate/LocalTime, and BigDecimal for bill amounts. Array examples and validation/risk discussion are included.
+# Question 2
 
-Source: src/model/ and src/service/.
+This folder contains the source code for Question 2. The Java program is independent and can be compiled and run from this folder.
+
+## Run
+
+```bash
+javac DataRepresentationDemo.java
+java DataRepresentationDemo
+```
+
