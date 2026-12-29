@@ -1,4 +1,11 @@
-# Q6 – Inheritance hierarchy
-See docs/Assignment_Answers.md, section Q6 for the UML-style hierarchy and design justification.
+# Question 6
 
-Source: Patient.java, WalkInPatient.java, AppointmentPatient.java and EmergencyPatient.java.
+This folder contains the source code for Question 6. The Java program is independent and can be compiled and run from this folder.
+
+## Run
+
+```bash
+javac InheritanceDemo.java
+java InheritanceDemo
+```
+
