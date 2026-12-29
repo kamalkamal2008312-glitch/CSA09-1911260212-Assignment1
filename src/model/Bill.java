@@ -3,7 +3,7 @@ package model;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-public class Bill implements Payable {
+public class Bill implements Payable, Notifiable {
     private final String patientId;
     private final BigDecimal originalFee;
     private final BigDecimal amountDue;
@@ -21,4 +21,8 @@ public class Bill implements Payable {
     public BigDecimal getAmountDue() { return amountDue; }
     @Override public BigDecimal amountPayable() { return amountDue; }
     public String getPaymentStatus() { return "PENDING"; }
+    @Override public void sendNotification(String message) {
+        if (!Notifiable.isMessageValid(message)) throw new IllegalArgumentException("Message cannot be blank");
+        System.out.println("Bill notification for " + patientId + ": " + message);
+    }
 }
