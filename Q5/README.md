@@ -1,2 +1,11 @@
-# Q5 – Static members and object life cycle
-See docs/Assignment_Answers.md, section Q5. Static token/count members are in src/service/HealthCentreService.java. Multi-branch limitations are explained in the written answer.
+# Question 5
+
+This folder contains the source code for Question 5. The Java program is independent and can be compiled and run from this folder.
+
+## Run
+
+```bash
+javac StaticLifecycleDemo.java
+java StaticLifecycleDemo
+```
+
