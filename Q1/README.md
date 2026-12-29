@@ -1,4 +1,11 @@
-# Q1 – Problem analysis
-See docs/Assignment_Answers.md, section Q1. Candidate classes, inputs, outputs, responsibilities, assumptions and business rules are documented there.
+# Question 1
 
-Source models: src/model/Patient.java, Doctor.java, Appointment.java, Bill.java; coordination: src/service/HealthCentreService.java.
+This folder contains the source code for Question 1. The Java program is independent and can be compiled and run from this folder.
+
+## Run
+
+```bash
+javac PatientRegistrationDemo.java
+java PatientRegistrationDemo
+```
+
