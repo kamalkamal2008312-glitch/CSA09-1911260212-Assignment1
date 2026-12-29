@@ -1,4 +1,11 @@
-# Q3 – Decision and iteration logic
-See docs/Assignment_Answers.md, section Q3 for SIMATS-style pseudocode, boundary cases and control-statement explanation.
+# Question 3
 
-Runnable logic: src/service/HealthCentreService.java.
+This folder contains the source code for Question 3. The Java program is independent and can be compiled and run from this folder.
+
+## Run
+
+```bash
+javac QueueAndSlotLogicDemo.java
+java QueueAndSlotLogicDemo
+```
+
